@@ -5,17 +5,14 @@ import seaborn as sns
 
 from typing import Literal
 
-InfoType = Literal["info", "missing", "describe", "unique"]
-
-def information(df:pd.DataFrame, *args:InfoType):
+def information(df:pd.DataFrame, *args:Literal["info", "missing", "describe", "unique"]):
     """Shows information about a df based on args.
     Args:
         `df (pd.DataFrame)`: The DataFrame to show information about.
-        `*args (InfoType)`: The information to show. Can be "info", "missing", "describe", "unique".
+        `*args (Literal["info", "missing", "describe", "unique"])`: The information to show.
     """
-    allowed = {"info", "missing", "describe", "unique"}
     for arg in args:
-        if arg not in allowed:
+        if arg not in {"info", "missing", "describe", "unique"}:
             raise ValueError(f"Argument '{arg}' is not supported. Choose from {allowed}")
 
     if "info" in args:
